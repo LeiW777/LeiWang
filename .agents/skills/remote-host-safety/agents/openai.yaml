@@ -1,0 +1,4 @@
+interface:
+  display_name: Remote Host Safety
+  short_description: Host-safety red lines for SSH remote machines; fstab and system files stay untouched
+  default_prompt: Connect and run on the remote host following $remote-host-safety red lines; never modify fstab or delete system files.

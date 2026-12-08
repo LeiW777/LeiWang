@@ -95,6 +95,7 @@ First-use setup follows the one-time [repo-init reference](.agents/bootstrap/rep
 | **ascend-triton-kernel-optimization** | Optimize the selected kernel using correctness and profiler evidence | When tuning a correct Ascend Triton kernel |
 | **ascend-triton-workflow** | Consolidate existing Triton stage evidence and check its associations | When a stage summary report is requested |
 | **vllm-ascend-pd-serving** | Start and observe one prefill/decode topology with HTTP smoke checks | When deploying disaggregated PD serving |
+| **remote-host-safety** | Global host-safety red lines for remote machines reached by SSH, remote-dev or container exec: fstab and mount configuration stay read-only, system files, drivers and kernel modules must not be modified, moved or deleted, and destructive disk, partition or system-package operations require explicit per-change user approval | Whenever connecting to a remote machine to run commands, or when mounts, disk cleanup or low-level files come up |
 
 Skill selection follows the task. Detailed inputs and procedures live beside the relevant `SKILL.md`; ordinary local files and Git use native tools. [AGENTS.md](AGENTS.md) is the client entry and [the documentation index](docs/README.md) separates current contracts from dated evidence.
 
