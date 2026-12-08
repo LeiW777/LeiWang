@@ -15,7 +15,7 @@ description: 在 Ascend 容器中准备或启动 memcache KV 池化，支持 A3 
 
 优先级：本轮明确要求 > 当前会话已确认事实 > 当前工作区已验证的本地 profile > 现有脚本/连接配置 > 下列默认值。不要把历史示例当成其他工作区的默认服务器。
 
-读取当前工作区 `.vaws-local/kv-pooling/profile.json`（若存在），并结合 `.vscode/sftp.json`、SSH 配置、当前远端绑定及 `scripts/run_server.sh`。只提取连接坐标和密钥路径，不输出密钥或密码。profile 是发现提示，不证明目标仍运行、端口可用或资源属于本任务。profile 中的启动参数与现有脚本不一致时，以当前脚本/现场核验为准，不用历史记录覆盖用户后续修改。
+读取当前工作区 `.vaws-local/kv-pooling/profile.json`（若存在），并结合 `.vscode/sftp.json`、SSH 配置、当前远端绑定及远端启动脚本 `run_server.sh`。只提取连接坐标和密钥路径，不输出密钥或密码。profile 是发现提示，不证明目标仍运行、端口可用或资源属于本任务。profile 中的启动参数与现有脚本不一致时，以当前脚本/现场核验为准，不用历史记录覆盖用户后续修改。
 
 | 信息 | 自动发现 | 仅何时询问 |
 | --- | --- | --- |
@@ -37,11 +37,13 @@ description: 在 Ascend 容器中准备或启动 memcache KV 池化，支持 A3 
 5. **默认运行前缀验证。** 使用现有 `aisbench_auto_tools_prefix`；自动填 `config.py`，默认运行 8192/1、4 条、并发 1、重复率 1.0 的预热和正式测试，详见 recipe。未指定评测 `--dp` 时取服务真实 DP；已明确指定则保留并解释差异。用户给出的精确命令优先。
 6. **收尾。** 同时检查 AISBench 实际成功/失败数、正式结果、评测前后的 external hit/query 增量和最终服务健康。归档结果与日志，报告未完成阶段和原因，不能把“已发起”当成“通过”。服务按默认保留；只停止本次失败启动中确认拥有的残留进程，不能批量杀 Python/vLLM 或其他服务。
 
-源码级改动、换模型/并行方案不是机械环境修复。先定位日志中的实际异常；可逆且明确的环境修复直接完成。遇到版本不匹配，保留当前源码并给出证据；不要为通过测试伪造版本、禁用池化或静默切换 eager。对没有新证据的同一失败不盲目重启。按需读 [troubleshooting.md](references/troubleshooting.md)。
+源码级改动、换模型/并行方案不是机械环境修复。先定位日志中的实际异常；可逆且明确的环境修复直接完成。遇到版本不匹配，保留当前源码并给出证据；不要为通过测试伪造版本、禁用池化或静默切换 eager。对没有新证据的同一失败不盲目重启。按需读 [troubleshooting.md](references/troubleshooting.md)。命中率异常或启动失败与既往现象相似时，可先用 knowledge 工具按症状检索既有条目；命中不取代现场证据。
 
 ## 保存下次可复用的信息
 
 成功后更新**当前工作区** `.vaws-local/kv-pooling/profile.json`，保存主机/容器选择器及 ID、远端根目录、解释器、实际镜像/安装版本、启动脚本、硬件、模型路径、设备、真实 TP/DP、服务端口、协议、是否有 standalone、每进程及总池容量、验证时间及结果路径。切换机器前备份旧 profile，清除失效的 standalone 设备、路径及环境修复提示。只沿用有依据的用户目录习惯，不把某次日期路径作为通用默认值。运行记录放本地 `.vaws-local/kv-pooling/runs/` 和远端工作目录的独立 run 目录；原有明确输出约定也可保留。
+
+本次得到反直觉根因、配置坑或命中率排查结论时，先查重再按 [experience-archive](../experience-archive/SKILL.md) 沉淀一条知识条目，正文记录本工作区 profile/runs 路径与当前 vllm-ascend commit；普通启动不强制归档。
 
 不要存密码、密钥内容或临时 token；共享技能不存私人 IP、用户名和绝对机器路径。再次请求先验证 profile 仍适用；已经存在的匹配健康池化默认复用并报告，而不是再起一套。用户请求重启时，停止依赖服务须先于其 Meta/standalone。
 

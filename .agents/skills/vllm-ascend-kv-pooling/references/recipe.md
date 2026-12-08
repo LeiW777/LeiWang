@@ -44,7 +44,7 @@ python3 -u -c 'from memcache_hybrid import MetaService; MetaService.main()'
 
 ### 2. A3 standalone
 
-优先复用远端 `scripts/memcache_standalone.py`。缺失时复制 [模板](../assets/memcache_standalone.py) 到该路径；明确文件名，不沿用聊天记录里的截断路径笔误。
+优先复用远端 scripts 目录下的 `memcache_standalone.py`。缺失时复制 [模板](../assets/memcache_standalone.py) 到该路径；明确文件名，不沿用聊天记录里的截断路径笔误。
 
 ```bash
 cd "$REMOTE_ROOT/scripts"

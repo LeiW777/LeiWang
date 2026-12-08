@@ -25,6 +25,8 @@ through the shared serving probe; no client-side status polling is required.
 
 For a single-state throughput measurement use benchmark. For root-cause timing attribution use profiling collection and analysis.
 
+An unexpected delta can be checked against previously archived conclusions through the knowledge tools; a confirmed root cause or reusable experiment pattern can be archived with [experience-archive](../experience-archive/SKILL.md).
+
 Read the relevant detail only when needed:
 
 

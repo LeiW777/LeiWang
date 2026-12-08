@@ -21,6 +21,8 @@ The config supplies expected_world_size, ranks and optional groups/endpoints. Ev
 
 Use graph-debug when eager passes and graph fails independent of topology. Performance imbalance with a successful run belongs to profiling-analysis.
 
+Familiar failure signatures may already be archived: optionally query knowledge by symptom before deriving from scratch, and archive the confirmed root cause with [experience-archive](../experience-archive/SKILL.md) once resolved.
+
 Read the relevant detail only when needed:
 
 

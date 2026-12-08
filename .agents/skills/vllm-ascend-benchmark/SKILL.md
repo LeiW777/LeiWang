@@ -21,4 +21,6 @@ Use --execution-id to measure an existing service, or let the workflow start and
 
 Use performance-regression for code comparisons: it binds actual local worktrees and handles alternating runs. Use correctness-validation for accuracy claims.
 
+On an anomaly — unexpected throughput, high variance, failed runs — optionally query the knowledge tools by symptom keywords first; hits are references, current measurements win. Validated parameter-combination conclusions and configuration pitfalls worth reusing can be archived with [experience-archive](../experience-archive/SKILL.md).
+
 Read the relevant detail only when needed:

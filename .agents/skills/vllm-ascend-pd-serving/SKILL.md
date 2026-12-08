@@ -21,6 +21,8 @@ The start config contains services; group_id and startup_order are optional. Set
 
 Use ordinary serving for a colocated service. Route rank/connector hangs to distributed-debug.
 
+Connector and proxy pitfalls with validated causes can be archived with [experience-archive](../experience-archive/SKILL.md) for later deployments; querying existing entries by symptom first is optional.
+
 Read the relevant detail only when needed:
 
 

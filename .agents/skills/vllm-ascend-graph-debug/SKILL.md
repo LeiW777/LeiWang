@@ -21,4 +21,6 @@ Snapshot identity is read from sidecars, or --eager-identity and --graph-identit
 
 Use correctness-validation to establish the reproduction, tensor-dump to capture intermediate stages, and operator-debug after reducing to one call.
 
+Recurring capture, replay or divergence pitfalls can be checked against knowledge entries by symptom; a confirmed root cause worth reusing can be archived with [experience-archive](../experience-archive/SKILL.md).
+
 Read the relevant detail only when needed:

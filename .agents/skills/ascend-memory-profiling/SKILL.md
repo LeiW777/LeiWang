@@ -24,6 +24,8 @@ A ready-state sample and a post-inference sample do not establish an activation 
 
 Use profiling analysis for kernel timing, bubbles and communication latency.
 
+Recurring attribution patterns and known configuration pitfalls can be looked up through the knowledge tools instead of re-derived; a validated attribution conclusion worth keeping can be archived with [experience-archive](../experience-archive/SKILL.md).
+
 Read the relevant detail only when needed:
 
 - [methodology](references/methodology.md)
