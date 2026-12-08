@@ -45,6 +45,8 @@ description: 在 Ascend 容器中准备或启动 memcache KV 池化，支持 A3 
 
 本次得到反直觉根因、配置坑或命中率排查结论时，先查重再按 [experience-archive](../experience-archive/SKILL.md) 沉淀一条知识条目，正文记录本工作区 profile/runs 路径与当前 vllm-ascend commit；普通启动不强制归档。
 
+用户要理解池化链路代码（请求进调度器、命中回填 block 表、量化与显存构成）而不是拉起服务时，转 [vllm-ascend-code-learning](../vllm-ascend-code-learning/SKILL.md) 的池化学习路径；讲解代码不是本技能的交付物。
+
 不要存密码、密钥内容或临时 token；共享技能不存私人 IP、用户名和绝对机器路径。再次请求先验证 profile 仍适用；已经存在的匹配健康池化默认复用并报告，而不是再起一套。用户请求重启时，停止依赖服务须先于其 Meta/standalone。
 
 交付：服务地址、模型、实际 TP/DP/设备，Meta/standalone 状态和容量，评测成功数、TTFT、external 命中率，以及日志/配置变更位置。1-token 测试不报告 TPOT，4 条小样本只验证流程，不作为稳定吞吐结论。
