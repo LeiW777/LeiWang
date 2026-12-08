@@ -80,6 +80,16 @@ remote Ascend containers. Validate affected behavior and callers, reusing useful
 existing evidence. Keep runtime state under untracked `.vaws-local/` and never
 commit credentials. Public knowledge export uses the package's redacted copy.
 
+## Git conventions
+
+`vllm-ascend` CI enforces the DCO check: every commit needs a
+`Signed-off-by: Name <email>` trailer matching its author, otherwise the PR is
+blocked with a DCO error — a pitfall hit repeatedly. Always commit there with
+`git commit -s`. In other upstream repos, check CI for the same requirement
+before opening PRs; an extra sign-off trailer is harmless when not required.
+If a branch already carries unsigned commits, rebuild it on the current base as
+signed commits instead of stacking fixes on top.
+
 For architecture, maintenance or platform-specific work, use the relevant entry
 in [docs/README.md](docs/README.md). Skill changes include their affected helpers,
 metadata and generated client projections.
