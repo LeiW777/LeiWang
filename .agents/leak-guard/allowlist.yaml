@@ -112,6 +112,12 @@ allowlist:
     match: dev20260715
     justification: Public torch_npu development-version date recorded as the experiment's fixed dependency version; it identifies neither a person nor an internal host.
 
+  - id: ssd-pooling-report-image-dev-date
+    path_glob: docs/validation/ssd-pooling-2026-09-19.md
+    categories: [internal-identifier]
+    match: day20260914
+    justification: Development-image date suffix in the recorded Ascend container image tag (dev-26.2.0.day20260914-A5); it is a calendar date, not a person's identifier.
+
   # ------------------------------------------------------------- credentials
   - id: run-manifest-test-redaction-value
     path_glob: .agents/tests/test_run_manifest.py
